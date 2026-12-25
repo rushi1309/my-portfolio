@@ -9,7 +9,7 @@
   width: var(--cWidth);
   max-width: 1920px;
   margin: auto;
-  z-index: 9;
+  z-index: 12;
 }
 .what-box {
   width: 50%;
@@ -37,7 +37,7 @@
   height: 500px;
   margin-left: 200px;
   position: relative;
-  display: none;
+  display: flex;
 }
 .what-content {
   width: 450px;
@@ -207,6 +207,8 @@
 .what-content-in {
   height: 100%;
   overflow: hidden;
+  padding-right: 36px;
+  box-sizing: border-box;
 }
 .what-content-in h5 {
   font-weight: 300;

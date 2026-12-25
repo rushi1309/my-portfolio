@@ -14,7 +14,15 @@ export const decryptFile = async (
   url: string,
   password: string
 ): Promise<ArrayBuffer> => {
+  if (!window.crypto?.subtle) {
+    throw new Error(
+      "Web Crypto API (crypto.subtle) is unavailable. Serve the site over HTTPS or http://localhost."
+    );
+  }
   const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Failed to fetch ${url}: ${response.status} ${response.statusText}`);
+  }
   const encryptedData = await response.arrayBuffer();
   const iv = new Uint8Array(encryptedData.slice(0, 16));
   const data = encryptedData.slice(16);

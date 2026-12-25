@@ -88,21 +88,23 @@ const WhatIDo = () => {
 
             <div className="what-content-in">
               <h3>SALESFORCE DEV</h3>
-              <h4>Building Custom Solutions</h4>
+              <h4>Custom CRM &amp; Freelance Solutions</h4>
               <p>
-                Crafting robust applications on the Salesforce platform using modern tools.
-                From complex business logic to custom user interfaces, I deliver scalable solutions.
+                Delivering end-to-end Salesforce applications for teams and
+                freelance clients — from custom Apex logic and reusable LWC
+                interfaces to REST API integrations and AI-powered Agentforce
+                solutions.
               </p>
-              <h5>Skillset & tools</h5>
+              <h5>Skillset &amp; tools</h5>
               <div className="what-content-flex">
                 <div className="what-tags">Apex</div>
+                <div className="what-tags">Triggers</div>
                 <div className="what-tags">LWC</div>
-                <div className="what-tags">Aura Components</div>
-                <div className="what-tags">Agentforce</div>
                 <div className="what-tags">SOQL / SOSL</div>
-                <div className="what-tags">Visualforce</div>
-                <div className="what-tags">JavaScript</div>
-                <div className="what-tags">REST APIs</div>
+                <div className="what-tags">REST API</div>
+                <div className="what-tags">Agentforce</div>
+                <div className="what-tags">Prompt Builder</div>
+                <div className="what-tags">Data Cloud</div>
               </div>
               <div className="what-arrow"></div>
             </div>
@@ -126,22 +128,23 @@ const WhatIDo = () => {
             </div>
             <div className="what-corner"></div>
             <div className="what-content-in">
-              <h3>SALESFORCE ADMIN</h3>
-              <h4>Config & Automation</h4>
+              <h3>ADMIN &amp; AUTOMATION</h3>
+              <h4>Workflows, Security &amp; Data Cloud</h4>
               <p>
-                Designing automated business processes, managing users, and
-                securing data with declarative tools tailored for enterprise efficiency.
+                Streamlining operations with Salesforce Flows, validation rules,
+                custom data models, role-based security, and tailored Lightning
+                pages designed for scale and efficiency.
               </p>
-              <h5>Skillset & tools</h5>
+              <h5>Skillset &amp; tools</h5>
               <div className="what-content-flex">
-                <div className="what-tags">Flow Builder</div>
-                <div className="what-tags">Process Builder</div>
-                <div className="what-tags">Workflows</div>
-                <div className="what-tags">Security Model</div>
-                <div className="what-tags">Data Loader</div>
-                <div className="what-tags">Reports & Dashboards</div>
-                <div className="what-tags">Profiles & Permissions</div>
-                <div className="what-tags">Experience Cloud</div>
+                <div className="what-tags">Flows</div>
+                <div className="what-tags">Validation Rules</div>
+                <div className="what-tags">Custom Objects</div>
+                <div className="what-tags">Sharing Rules</div>
+                <div className="what-tags">Role Hierarchy</div>
+                <div className="what-tags">Lightning Pages</div>
+                <div className="what-tags">Page Layouts</div>
+                <div className="what-tags">Email Templates</div>
               </div>
               <div className="what-arrow"></div>
             </div>

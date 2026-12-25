@@ -5,9 +5,7 @@ import {
 } from "react-icons/fa6";
 import { SiSalesforce } from "react-icons/si";
 import "./styles/SocialIcons.css";
-import { TbNotes } from "react-icons/tb";
 import { useEffect } from "react";
-import HoverLinks from "./HoverLinks";
 
 const SocialIcons = () => {
   useEffect(() => {
@@ -70,7 +68,7 @@ const SocialIcons = () => {
           </a>
         </span>
         <span>
-          <a href="https://www.salesforce.com/trailblazer/zj2devd7mpzyihq89b" target="_blank">
+          <a href="https://www.salesforce.com/trailblazer/desairushi" target="_blank">
             <SiSalesforce />
           </a>
         </span>
@@ -80,12 +78,6 @@ const SocialIcons = () => {
           </a>
         </span>
       </div>
-      <a className="resume-button" href="#">
-        <HoverLinks text="RESUME" />
-        <span>
-          <TbNotes />
-        </span>
-      </a>
     </div>
   );
 };

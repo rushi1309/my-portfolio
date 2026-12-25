@@ -2,7 +2,16 @@ import { useEffect, useState } from "react";
 import "./styles/Loading.css";
 import { useLoading } from "../context/LoadingProvider";
 
-import Marquee from "react-fast-marquee";
+import MarqueeImport from "react-fast-marquee";
+
+const Marquee = (
+  MarqueeImport &&
+  typeof MarqueeImport === "object" &&
+  !("$$typeof" in MarqueeImport) &&
+  "default" in MarqueeImport
+    ? (MarqueeImport as unknown as { default: typeof MarqueeImport }).default
+    : MarqueeImport
+) as typeof MarqueeImport;
 
 const Loading = ({ percent }: { percent: number }) => {
   const { setIsLoading } = useLoading();
@@ -10,28 +19,41 @@ const Loading = ({ percent }: { percent: number }) => {
   const [isLoaded, setIsLoaded] = useState(false);
   const [clicked, setClicked] = useState(false);
 
-  if (percent >= 100) {
-    setTimeout(() => {
+  useEffect(() => {
+    if (percent < 100) return;
+    let innerTimer: ReturnType<typeof setTimeout> | undefined;
+    const outerTimer = setTimeout(() => {
       setLoaded(true);
-      setTimeout(() => {
+      innerTimer = setTimeout(() => {
         setIsLoaded(true);
       }, 1000);
     }, 600);
-  }
+    return () => {
+      clearTimeout(outerTimer);
+      clearTimeout(innerTimer);
+    };
+  }, [percent]);
 
   useEffect(() => {
+    if (!isLoaded) return;
+    let active = true;
+    let doneTimer: ReturnType<typeof setTimeout> | undefined;
     import("./utils/initialFX").then((module) => {
-      if (isLoaded) {
-        setClicked(true);
-        setTimeout(() => {
-          if (module.initialFX) {
-            module.initialFX();
-          }
-          setIsLoading(false);
-        }, 900);
-      }
+      if (!active) return;
+      setClicked(true);
+      doneTimer = setTimeout(() => {
+        if (!active) return;
+        if (module.initialFX) {
+          module.initialFX();
+        }
+        setIsLoading(false);
+      }, 900);
     });
-  }, [isLoaded]);
+    return () => {
+      active = false;
+      clearTimeout(doneTimer);
+    };
+  }, [isLoaded, setIsLoading]);
 
   function handleMouseMove(e: React.MouseEvent<HTMLElement>) {
     const { currentTarget: target } = e;
@@ -62,8 +84,8 @@ const Loading = ({ percent }: { percent: number }) => {
       <div className="loading-screen">
         <div className="loading-marquee">
           <Marquee>
-            <span> Salesforce Developer</span> <span>Software Engineer</span>
-            <span> Salesforce Developer</span> <span>Software Engineer</span>
+            <span> Salesforce Developer</span> <span>Freelancer</span>
+            <span> Agentforce &amp; LWC</span> <span>Double Star Ranger</span>
           </Marquee>
         </div>
         <div
@@ -112,6 +134,10 @@ export const setProgress = (setLoading: (value: number) => void) => {
     }
   }, 100);
 
+  function stop() {
+    clearInterval(interval);
+  }
+
   function clear() {
     clearInterval(interval);
     setLoading(100);
@@ -131,5 +157,5 @@ export const setProgress = (setLoading: (value: number) => void) => {
       }, 2);
     });
   }
-  return { loaded, percent, clear };
+  return { loaded, percent, clear, stop };
 };

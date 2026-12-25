@@ -11,6 +11,7 @@ const setCharacter = (
   const loader = new GLTFLoader();
   const dracoLoader = new DRACOLoader();
   dracoLoader.setDecoderPath("/draco/");
+  dracoLoader.setDecoderConfig({ type: "js" });
   loader.setDRACOLoader(dracoLoader);
 
   const loadCharacter = () => {
@@ -53,15 +54,20 @@ const setCharacter = (
             resolve(gltf);
             setCharTimeline(character, camera);
             setAllTimeline();
-            character!.getObjectByName("footR")!.position.y = 3.36;
-            character!.getObjectByName("footL")!.position.y = 3.36;
+            const footR = character.getObjectByName("footR");
+            const footL = character.getObjectByName("footL");
+            if (footR) footR.position.y = 3.36;
+            if (footL) footL.position.y = 3.36;
 
             // Monitor scale is handled by GsapScroll.ts animations
 
+            URL.revokeObjectURL(blobUrl);
             dracoLoader.dispose();
           },
           undefined,
           (error) => {
+            URL.revokeObjectURL(blobUrl);
+            dracoLoader.dispose();
             console.error("Error loading GLTF model:", error);
             reject(error);
           }

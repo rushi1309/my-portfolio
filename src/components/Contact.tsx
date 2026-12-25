@@ -5,6 +5,33 @@ const Contact = () => {
   return (
     <div className="contact-section section-container" id="contact">
       <div className="contact-container">
+        <div className="freelance-cta">
+          <div className="freelance-cta-text">
+            <span className="freelance-cta-label">Available for Freelance</span>
+            <h2>Need a Salesforce Developer for your next project?</h2>
+            <p>
+              I take on freelance engagements for custom Apex &amp; LWC builds,
+              Salesforce Flows automation, REST API integrations, Agentforce &amp;
+              Prompt Builder setup, and CRM optimization.
+            </p>
+          </div>
+          <div className="freelance-cta-actions">
+            <a
+              href="mailto:rushidesai7355@gmail.com?subject=Freelance%20Salesforce%20Project%20Inquiry"
+              className="cta-primary"
+              data-cursor="disable"
+            >
+              Hire Me <MdArrowOutward />
+            </a>
+            <a
+              href="tel:+919499755847"
+              className="cta-secondary"
+              data-cursor="disable"
+            >
+              +91-9499755847
+            </a>
+          </div>
+        </div>
         <h3>Contact</h3>
         <div className="contact-flex">
           <div className="contact-box">
@@ -14,8 +41,18 @@ const Contact = () => {
                 rushidesai7355@gmail.com
               </a>
             </p>
+            <h4>Phone</h4>
+            <p>
+              <a href="tel:+919499755847" data-cursor="disable">
+                +91-9499755847
+              </a>
+            </p>
             <h4>Education</h4>
-            <p>Bachelor's in Computer Engineering</p>
+            <p>
+              B.E. Computer Engineering (2023–2026) · CGPA 8.11
+              <br />
+              Diploma in Computer Engineering (2020–2023) · CGPA 9.08
+            </p>
           </div>
           <div className="contact-box">
             <h4>Social</h4>
@@ -36,7 +73,7 @@ const Contact = () => {
               Linkedin <MdArrowOutward />
             </a>
             <a
-              href="https://www.salesforce.com/trailblazer/zj2devd7mpzyihq89b"
+              href="https://www.salesforce.com/trailblazer/desairushi"
               target="_blank"
               data-cursor="disable"
               className="contact-social"
